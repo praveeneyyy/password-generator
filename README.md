@@ -1,28 +1,20 @@
-🔐 Password Generator
-A sleek and customizable 20-character Password Generator built to generate strong, secure passwords tailored to your needs. Easily toggle between uppercase letters, lowercase letters, numbers, and symbols to create the perfect password every time.
+# Password Generator
 
-🚀 Features
-Generates 20-character passwords by default
+A browser-based password generator written in HTML, CSS and JavaScript. Select uppercase letters, lowercase letters, numbers and symbols, and choose a length from 4 to 20 characters (default 20).
 
-Customize character set:
+## Run locally
 
-✅ Uppercase letters (A-Z)
+```sh
+python -m http.server 8000
+```
 
-✅ Lowercase letters (a-z)
+Open http://localhost:8000. No package installation is required.
 
-✅ Numbers (0–9)
+## Security behavior
 
-✅ Symbols (!@#$%^&* and more)
+- Uses browser Web Crypto `getRandomValues` with rejection sampling instead of `Math.random()`.
+- Includes each selected character class and shuffles the result with secure random draws.
+- Rejects invalid lengths or empty character selections.
+- Clipboard access requires a supported secure context (HTTPS or localhost); failures are reported.
 
-Clean UI (if applicable) or command-line based
-
-Ensures high randomness and security
-
-Lightweight and fast
-
-🛠️ How It Works
-User selects character types to include.
-
-The generator randomly picks characters from the selected sets.
-
-A strong, 20-character password is displayed instantly.
+This is an educational tool, not a password manager or a security audit. Prefer long, unique passwords and never commit generated passwords to source control.
